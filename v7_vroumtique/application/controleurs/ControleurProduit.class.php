@@ -6,8 +6,11 @@ class ControleurProduit {
     }
     public function afficher () {
         $libelleCategorie = $_REQUEST['categorie'];
+        //$nomEcurie = $_REQUEST['ecurie'];
         VariablesGlobales::$libelleCategorie = $libelleCategorie;
+        //VariablesGlobales::$nomEcurie = $nomEcurie;
         VariablesGlobales::$lesProduits = GestionBoutique::getLesProduitsByCategorie($libelleCategorie);
+        //VariablesGlobales::$lesProduits = GestionBoutique::getLesEcuries($nomEcurie);
         require Chemins::VUES . 'v_produits.inc.php';
     }  
 }

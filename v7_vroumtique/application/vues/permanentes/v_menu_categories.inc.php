@@ -12,5 +12,16 @@
                 <?php
                 }
                 ?> 
+                <?php
+                    $lesEcuries = GestionBoutique::getLesEcuries();
+                    foreach ($lesEcuries as $uneEcurie)
+                    {   
+                ?>
+                    <li>
+                        <a href=index.php?controleur=Produit&action=afficher&ecurie=<?php echo $uneEcurie->nom;?>> <?php echo $uneEcurie->nom;?></a>
+                    </li>
+                <?php
+                }
+                ?> 
             </ul>
         </nav>

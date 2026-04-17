@@ -40,6 +40,17 @@ class GestionBoutique
         }
     }
 
+    public static function getLesEcuries()
+    {
+        self::seConnecter();
+        self::$requete = "SELECT * FROM ecurie";
+        self::$pdoStResults = self::$pdoCnxBase->prepare(self::$requete);
+        self::$pdoStResults->execute();
+        self::$resultat = self::$pdoStResults->fetchAll();
+        self::$pdoStResults->closeCursor();
+        return self::$resultat;
+    }
+
     public static function getLesCategories()
     {
         self::seConnecter();
@@ -81,6 +92,19 @@ class GestionBoutique
  AND libelle = :libCateg";
         self::$pdoStResults = self::$pdoCnxBase->prepare(self::$requete);
         self::$pdoStResults->bindValue('libCateg', $libelleCategorie);
+        self::$pdoStResults->execute();
+        self::$resultat = self::$pdoStResults->fetchAll();
+        self::$pdoStResults->closeCursor();
+        return self::$resultat;
+    }
+
+    public static function getLesProduitsByEcurie($nomEcurie)
+    {
+        self::seConnecter();
+        self::$requete = "SELECT * FROM Produit P,Ecurie E where P.idEcurie = E.id
+ AND nom = :nomEcu";
+        self::$pdoStResults = self::$pdoCnxBase->prepare(self::$requete);
+        self::$pdoStResults->bindValue('nomEcu', $nomEcurie);
         self::$pdoStResults->execute();
         self::$resultat = self::$pdoStResults->fetchAll();
         self::$pdoStResults->closeCursor();
