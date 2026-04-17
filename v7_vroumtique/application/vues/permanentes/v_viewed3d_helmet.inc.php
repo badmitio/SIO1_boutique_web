@@ -98,16 +98,14 @@
     window.addEventListener('resize', resize);
 
     // ── Lumières (boostées) ─────────────
-    const ambient = new THREE.AmbientLight(0xffffff, 1.5);
+    const ambient = new THREE.AmbientLight(0xffffff, 0.5);
     scene.add(ambient);
 
-    const dirLight = new THREE.DirectionalLight(0xffffff, 3);
+    const dirLight = new THREE.DirectionalLight(0xffffff, 0.5);
     dirLight.position.set(5, 10, 5);
     scene.add(dirLight);
 
-    const redLight = new THREE.PointLight(0xff0000, 2, 6);
-    redLight.position.set(-2, 1, 1);
-    scene.add(redLight);
+
 
     // ── Loader GLB ──────────────────────
     const script = document.createElement('script');
@@ -141,7 +139,7 @@
                 model.position.y += size.y * 0.3;
 
                 const maxDim = Math.max(size.x, size.y, size.z);
-                camera.position.set(0, maxDim * 1.2, maxDim * 2);
+                camera.position.set(0, maxDim * 1.2, maxDim * 2.8);
 
                 const pivot = new THREE.Group();
                 pivot.add(model);
@@ -162,22 +160,14 @@
 
     document.head.appendChild(script);
 
-    // ── Rotation demi-tour uniquement ───
-    let time = 0;
-
+    // ── Rotation complète continue ───
+    let angle = 0;
     function animate() {
         requestAnimationFrame(animate);
-
-        time += 0.02;
-
-        const maxAngle = Math.PI / 2;
-        const angle = Math.sin(time) * maxAngle;
-
-        scene.rotation.y = angle; // rotation horizontale
-
+        angle += 0.008;
+        scene.rotation.y = angle;
         renderer.render(scene, camera);
     }
-
     animate();
 
 })();
