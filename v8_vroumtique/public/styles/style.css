@@ -1,0 +1,439 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@400;500;600&display=swap');
+
+:root {
+    --f1-red:     #E10600;
+    --f1-dark:    #15151E;
+    --f1-carbon:  #1E1E2A;
+    --f1-silver:  #C0C0C0;
+    --f1-white:   #F5F5F5;
+    --f1-accent:  #FF8000;
+    --f1-surface: #252535;
+}
+
+* { box-sizing: border-box; }
+
+/* ── Body ────────────────────────────────────────────── */
+body {
+    width: 1050px;
+    margin: 20px auto;
+    background-color: var(--f1-dark);
+    background-image: repeating-linear-gradient(
+        90deg,
+        transparent, transparent 49px,
+        rgba(255,255,255,0.02) 49px,
+        rgba(255,255,255,0.02) 50px
+    );
+    font-family: 'Barlow', sans-serif;
+    color: var(--f1-white);
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/* ── Header ──────────────────────────────────────────── */
+header {
+    height: 90px;
+    background-color: var(--f1-carbon);
+    border-bottom: 3px solid var(--f1-red);
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    position: relative;
+}
+
+header::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 6px;
+    background: var(--f1-red);
+}
+
+header h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 2rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--f1-red);
+    margin: 0;
+}
+
+header img {
+    padding: 10px 16px;
+    height: 90px;
+    object-fit: contain;
+}
+
+/* ── Menu haut ───────────────────────────────────────── */
+nav#menu_haut {
+    margin-left: auto;
+    overflow-x: auto;
+    white-space: nowrap;
+}
+
+nav#menu_haut ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 4px;
+}
+
+nav#menu_haut ul li a {
+    text-decoration: none;
+    color: var(--f1-silver);
+    padding: 6px 14px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-radius: 999px;
+    transition: color 0.2s, background 0.2s;
+    display: block;
+}
+
+nav#menu_haut ul li a:hover,
+nav#menu_haut ul li a.actif {
+    color: var(--f1-white);
+    background: rgba(225, 6, 0, 0.2);
+}
+
+/* ── Layout principal ────────────────────────────────── */
+#page-wrapper {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+/* ── Sidebar gauche ──────────────────────────────────── */
+#sidebar-gauche {
+    width: 210px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    position: sticky;
+    top: 20px;
+    max-height: calc(100vh - 130px);
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/* ── Menus catégories et écuries (styles communs) ──────── */
+nav#menu_gauche,
+nav#menu_ecuries {
+    width: 100%;
+    border: 1px solid rgba(225, 6, 0, 0.3);
+    border-top: 3px solid var(--f1-red);
+    background-color: var(--f1-carbon);
+    border-radius: 0 0 16px 16px;
+    overflow: hidden;
+}
+
+nav#menu_gauche h1,
+nav#menu_ecuries h1 {
+    text-align: center;
+    color: var(--f1-white);
+    background-color: var(--f1-red);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    padding: 10px 0;
+    margin: 0;
+}
+
+nav#menu_gauche ul,
+nav#menu_ecuries ul {
+    list-style: none;
+    padding: 8px;
+    margin: 0;
+}
+
+nav#menu_gauche ul li a,
+nav#menu_ecuries ul li a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    color: var(--f1-silver);
+    text-decoration: none;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-radius: 10px;
+    margin-bottom: 3px;
+    transition: background 0.15s, color 0.15s;
+}
+
+nav#menu_gauche ul li a:hover,
+nav#menu_ecuries ul li a:hover,
+nav#menu_gauche ul li a.active,
+nav#menu_ecuries ul li a.active {
+    background: rgba(225, 6, 0, 0.18);
+    color: var(--f1-white);
+}
+
+/* ── Logos écuries ───────────────────────────────────── */
+.ecurie-logo {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    flex-shrink: 0;
+    filter: brightness(0) invert(1);
+    opacity: 0.6;
+    transition: opacity 0.15s;
+}
+
+nav#menu_ecuries ul li a:hover .ecurie-logo { opacity: 1; }
+
+/* ── Contenu principal ───────────────────────────────── */
+#contenu-principal {
+    flex: 1;
+    min-width: 0;
+    max-height: calc(100vh - 130px);
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/* ── Section ─────────────────────────────────────────── */
+section {
+    display: block;
+    width: 100%;
+    padding: 25px;
+    background-color: var(--f1-carbon);
+    border: 1px solid rgba(225, 6, 0, 0.2);
+    border-top: 3px solid var(--f1-red);
+    border-radius: 0 0 20px 20px;
+    margin-bottom: 16px;
+}
+
+section.panier a.commander { display: block; margin-top: 40px; }
+section.panier a.viderPanier { text-decoration: underline; color: var(--f1-red); cursor: pointer; }
+section.panier article { padding: 10px; border-style: none; }
+section.panier article img { width: 50px; }
+section.panier article p { display: inline-block; vertical-align: top; width: 250px; }
+
+/* ── Articles ────────────────────────────────────────── */
+article {
+    padding: 16px 20px;
+    border-bottom: 1px solid rgba(192,192,192,0.08);
+    border-radius: 10px;
+    margin-bottom: 4px;
+    transition: background 0.2s;
+}
+
+article:hover { background: rgba(225,6,0,0.05); }
+
+aside { display: inline-block; vertical-align: top; }
+
+aside h1 {
+    color: var(--f1-red);
+    font-size: 1.2rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: inline;
+}
+
+aside a { vertical-align: middle; }
+article img { padding-right: 30px; width: 130px; }
+
+/* ── Footer ──────────────────────────────────────────── */
+footer nav {
+    background-color: var(--f1-carbon);
+    border-top: 2px solid var(--f1-red);
+    border-bottom: 1px solid rgba(225,6,0,0.2);
+    width: 100%;
+    overflow-x: auto;
+    white-space: nowrap;
+}
+
+footer p {
+    color: var(--f1-silver);
+    text-align: right;
+    font-size: 0.85em;
+    font-style: italic;
+    padding: 4px 10px;
+}
+
+nav#menu_bas ul { list-style: none; padding: 0; margin: 0; }
+nav#menu_bas ul li { display: inline-block; }
+
+nav#menu_bas ul li a {
+    text-decoration: none;
+    color: var(--f1-silver);
+    cursor: pointer;
+    padding: 8px 15px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    transition: color 0.2s;
+    display: inline-block;
+}
+
+nav#menu_bas ul li a:hover,
+nav#menu_bas ul li a.actif { color: var(--f1-red); }
+
+/* ── Résumé panier ───────────────────────────────────── */
+a#resumePanier {
+    display: inline-block;
+    text-decoration: none;
+    color: var(--f1-red);
+    cursor: pointer;
+    padding: 6px 20px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.9rem;
+    border: 1px solid rgba(225,6,0,0.3);
+    border-radius: 999px;
+    margin: 10px 0;
+    transition: background 0.2s;
+}
+
+a#resumePanier:hover { background: rgba(225,6,0,0.1); }
+
+/* ── Utilitaires ─────────────────────────────────────── */
+.message { color: var(--f1-red); }
+a { color: var(--f1-red); transition: color 0.2s; }
+a:hover { color: var(--f1-accent); }
+img { border: none; }
+
+/* ── Scrollbar ───────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--f1-dark); }
+::-webkit-scrollbar-thumb { background: var(--f1-red); border-radius: 3px; }
+
+/* ── Titre de section ────────────────────────────────── */
+.section-titre {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 1.6rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--f1-white);
+    border-bottom: 3px solid var(--f1-red);
+    padding-bottom: 10px;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* ── Accroche accueil ────────────────────────────────── */
+#accueil-accroche {
+    font-size: 0.9rem;
+    color: var(--f1-silver);
+    font-style: italic;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(225,6,0,0.2);
+    line-height: 1.6;
+}
+
+/* ── Grille de cartes produits ───────────────────────── */
+#grille-produits {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+    gap: 14px;
+}
+
+.carte-produit {
+    background: var(--f1-surface);
+    border: 1px solid rgba(225,6,0,0.2);
+    border-top: 3px solid var(--f1-red);
+    border-radius: 0 0 16px 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.2s, transform 0.2s;
+    margin: 0;
+    padding: 0;
+}
+
+.carte-produit:hover {
+    border-color: rgba(225,6,0,0.7);
+    transform: translateY(-4px);
+}
+
+.carte-produit img {
+    width: 100%;
+    height: 130px;
+    object-fit: cover;
+    display: block;
+    padding: 0;
+}
+
+.carte-infos {
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex: 1;
+}
+
+.carte-infos h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--f1-white);
+    margin: 0;
+}
+
+.carte-desc {
+    font-size: 0.75rem;
+    color: var(--f1-silver);
+    margin: 0;
+    line-height: 1.4;
+    flex: 1;
+}
+
+.carte-prix {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 1.1rem;
+    color: var(--f1-accent);
+    letter-spacing: 1px;
+}
+
+.carte-btn {
+    display: block;
+    margin-top: 8px;
+    padding: 7px 12px;
+    background: var(--f1-red);
+    color: var(--f1-white) !important;
+    text-decoration: none;
+    text-align: center;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-radius: 999px;
+    transition: background 0.2s;
+}
+
+.carte-btn:hover {
+    background: #C00500;
+    color: var(--f1-white) !important;
+}
+
+.aucun-produit {
+    color: var(--f1-silver);
+    font-style: italic;
+    text-align: center;
+    padding: 40px 0;
+}
