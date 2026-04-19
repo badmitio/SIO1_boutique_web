@@ -65,6 +65,38 @@ class ControleurAdmin
     }
     #endregion
    
+   #region Gestion des écuries
+
+    public function afficherGestionEcuries()
+    {
+        $this->verifierAdmin();
+        VariablesGlobales::$lesEcuries = GestionBoutique::getLesEcuries();
+        require Chemins::VUES_ADMIN . 'v_gestion_ecuries.inc.php';
+    }
+
+    public function ajouterEcurie()
+    {
+        $this->verifierAdmin();
+        GestionBoutique::ajouterEcurie($_POST['nomEcurie'], $_POST['logoEcurie']);
+        header("Location:index.php?controleur=Admin&action=afficherGestionEcuries");
+    }
+
+    public function modifierEcurie()
+    {
+        $this->verifierAdmin();
+        GestionBoutique::modifierEcurie($_POST['nomEcurie'], $_POST['logoEcurie'], $_POST['idEcurie']);
+        header("Location:index.php?controleur=Admin&action=afficherGestionEcuries");
+    }
+
+    public function supprimerEcurie()
+    {
+        $this->verifierAdmin();
+        GestionBoutique::supprimerEcurie($_GET['idEcurie']);
+        header("Location:index.php?controleur=Admin&action=afficherGestionEcuries");
+    }
+
+    #endregion
+
    #region Gestion des produits
     public function ajouterProduit()
     {

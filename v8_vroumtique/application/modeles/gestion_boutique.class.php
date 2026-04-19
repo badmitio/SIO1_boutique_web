@@ -148,6 +148,36 @@ class GestionBoutique
      * Ajoute une ligne dans la table Catégorie
      * @param type $libelleCateg Libellé de la Catégorie
      */
+    public static function ajouterEcurie($nom, $logo)
+    {
+        self::seConnecter();
+        self::$requete = "INSERT INTO Ecurie(nom, logo) VALUES(:nom, :logo)";
+        self::$pdoStResults = self::$pdoCnxBase->prepare(self::$requete);
+        self::$pdoStResults->bindValue('nom', $nom);
+        self::$pdoStResults->bindValue('logo', $logo);
+        self::$pdoStResults->execute();
+    }
+
+    public static function modifierEcurie($nom, $logo, $idEcurie)
+    {
+        self::seConnecter();
+        self::$requete = "UPDATE Ecurie SET nom = :nom, logo = :logo WHERE id = :idEcurie";
+        self::$pdoStResults = self::$pdoCnxBase->prepare(self::$requete);
+        self::$pdoStResults->bindValue('nom', $nom);
+        self::$pdoStResults->bindValue('logo', $logo);
+        self::$pdoStResults->bindValue('idEcurie', $idEcurie);
+        self::$pdoStResults->execute();
+    }
+
+    public static function supprimerEcurie($idEcurie)
+    {
+        self::seConnecter();
+        self::$requete = "DELETE FROM Ecurie WHERE id = :idEcurie";
+        self::$pdoStResults = self::$pdoCnxBase->prepare(self::$requete);
+        self::$pdoStResults->bindValue('idEcurie', $idEcurie);
+        self::$pdoStResults->execute();
+    }
+
     public static function ajouterCategorie($libelleCateg)
     {
         self::seConnecter();

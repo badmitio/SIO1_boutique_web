@@ -437,3 +437,97 @@ img { border: none; }
     text-align: center;
     padding: 40px 0;
 }
+
+/* ── Cards produits horizontales (catégorie & écurie) ────── */
+.liste-produits {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.card-produit-h {
+    display: flex;
+    align-items: stretch;
+    background: var(--f1-surface);
+    border: 1px solid rgba(225, 6, 0, 0.2);
+    border-left: 4px solid var(--f1-red);
+    border-radius: 0 16px 16px 0;
+    overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s;
+    min-height: 130px;
+}
+
+.card-produit-h:hover {
+    border-color: rgba(225, 6, 0, 0.7);
+    transform: translateX(4px);
+}
+
+/* Infos à gauche */
+.card-h-infos {
+    flex: 1;
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    justify-content: center;
+}
+
+.card-h-badge {
+    display: inline-block;
+    background: rgba(225, 6, 0, 0.15);
+    color: var(--f1-red);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    padding: 2px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(225, 6, 0, 0.3);
+    width: fit-content;
+}
+
+.card-h-infos h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--f1-white);
+    margin: 0;
+}
+
+.card-h-desc {
+    font-size: 0.8rem;
+    color: var(--f1-silver);
+    margin: 0;
+    line-height: 1.4;
+}
+
+.card-h-prix {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 1.3rem;
+    color: var(--f1-accent);
+    letter-spacing: 1px;
+}
+
+/* Photo à droite */
+.card-h-img {
+    width: 160px;
+    flex-shrink: 0;
+    overflow: hidden;
+    background: var(--f1-carbon);
+}
+
+.card-h-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s;
+}
+
+.card-produit-h:hover .card-h-img img {
+    transform: scale(1.05);
+}
