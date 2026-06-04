@@ -7,6 +7,5 @@ WORKDIR /app
 COPY . .
 
 ENV SERVER_NAME=":80"
-ENV FRANKENPHP_CONFIG="worker ./index.php"
 
 EXPOSE 80
