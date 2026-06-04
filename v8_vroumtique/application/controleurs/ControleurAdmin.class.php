@@ -31,7 +31,7 @@ class ControleurAdmin
     {
         $_SESSION = array();
         session_destroy();
-        setcookie('login_admin', '');
+        setcookie('login_admin',  '');
         header("Location:index.php");
     }
     #region Gestion des catégories
