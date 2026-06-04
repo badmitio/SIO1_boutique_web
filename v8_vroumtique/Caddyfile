@@ -1,0 +1,10 @@
+{
+    auto_https off
+    admin off
+}
+
+http://:80 {
+    root * /app
+    php_server
+    encode gzip
+}
