@@ -94,7 +94,7 @@ class GestionBoutique
     public static function getLesProduitsByCategorie($libelleCategorie)
     {
         self::seConnecter();
-        self::$requete = "SELECT * FROM Produit P,Categorie C where P.idCategorie = C.id
+        self::$requete = "SELECT * FROM produit P, categorie C where P.idCategorie = C.id
  AND libelle = :libCateg";
         self::$pdoStResults = self::$pdoCnxBase->prepare(self::$requete);
         self::$pdoStResults->bindValue('libCateg', $libelleCategorie);
@@ -107,7 +107,7 @@ class GestionBoutique
     public static function getLesProduitsByEcurie($nomEcurie)
     {
         self::seConnecter();
-        self::$requete = "SELECT P.*, C.libelle, E.nom AS nomEcurie FROM Produit P LEFT JOIN Categorie C ON C.id = P.idCategorie INNER JOIN Ecurie E ON E.id = P.idEcurie WHERE E.nom = :nomEcu";
+        self::$requete = "SELECT P.*, C.libelle, E.nom AS nomEcurie FROM produit P LEFT JOIN categorie C ON C.id = P.idCategorie INNER JOIN ecurie E ON E.id = P.idEcurie WHERE E.nom = :nomEcu";
         self::$pdoStResults = self::$pdoCnxBase->prepare(self::$requete);
         self::$pdoStResults->bindValue('nomEcu', $nomEcurie);
         self::$pdoStResults->execute();
@@ -119,7 +119,7 @@ class GestionBoutique
     public static function getProduitById($idProduit)
     {
         self::seConnecter();
-        self::$requete = "SELECT * FROM Produit where id = :idProduit";
+        self::$requete = "SELECT * FROM produit WHERE id = :idProduit";
         self::$pdoStResults = self::$pdoCnxBase->prepare(self::$requete);
         self::$pdoStResults->bindValue('idProduit', $idProduit);
         self::$pdoStResults->execute();
@@ -131,7 +131,7 @@ class GestionBoutique
     public static function getNbProduits()
     {
         self::seConnecter();
-        self::$requete = "SELECT Count(*) AS nbProduits FROM Produit";
+        self::$requete = "SELECT Count(*) AS nbProduits FROM produit";
         self::$pdoStResults = self::$pdoCnxBase->prepare(self::$requete);
         self::$pdoStResults->execute();
         self::$resultat = self::$pdoStResults->fetch();
@@ -142,7 +142,7 @@ class GestionBoutique
     public static function getNbCategories()
     {
         self::seConnecter();
-        self::$requete = "SELECT Count(*) AS nbCategories FROM Categorie";
+        self::$requete = "SELECT Count(*) AS nbCategories FROM categorie";
         self::$pdoStResults = self::$pdoCnxBase->prepare(self::$requete);
         self::$pdoStResults->execute();
         self::$resultat = self::$pdoStResults->fetch();
@@ -157,7 +157,7 @@ class GestionBoutique
     public static function ajouterEcurie($nom, $logo)
     {
         self::seConnecter();
-        self::$requete = "INSERT INTO Ecurie(nom, logo) VALUES(:nom, :logo)";
+        self::$requete = "INSERT INTO ecurie(nom, logo) VALUES(:nom, :logo)";
         self::$pdoStResults = self::$pdoCnxBase->prepare(self::$requete);
         self::$pdoStResults->bindValue('nom', $nom);
         self::$pdoStResults->bindValue('logo', $logo);
@@ -167,7 +167,7 @@ class GestionBoutique
     public static function modifierEcurie($nom, $logo, $idEcurie)
     {
         self::seConnecter();
-        self::$requete = "UPDATE Ecurie SET nom = :nom, logo = :logo WHERE id = :idEcurie";
+        self::$requete = "UPDATE ecurie SET nom = :nom, logo = :logo WHERE id = :idEcurie";
         self::$pdoStResults = self::$pdoCnxBase->prepare(self::$requete);
         self::$pdoStResults->bindValue('nom', $nom);
         self::$pdoStResults->bindValue('logo', $logo);
@@ -178,7 +178,7 @@ class GestionBoutique
     public static function supprimerEcurie($idEcurie)
     {
         self::seConnecter();
-        self::$requete = "DELETE FROM Ecurie WHERE id = :idEcurie";
+        self::$requete = "DELETE FROM ecurie WHERE id = :idEcurie";
         self::$pdoStResults = self::$pdoCnxBase->prepare(self::$requete);
         self::$pdoStResults->bindValue('idEcurie', $idEcurie);
         self::$pdoStResults->execute();
@@ -187,7 +187,7 @@ class GestionBoutique
     public static function ajouterCategorie($libelleCateg)
     {
         self::seConnecter();
-        self::$requete = "insert into Categorie(libelle) values(:libelle)";
+        self::$requete = "insert INTO categorie(libelle) values(:libelle)";
         self::$pdoStResults = self::$pdoCnxBase->prepare(self::$requete);
         self::$pdoStResults->bindValue('libelle', $libelleCateg);
         self::$pdoStResults->execute();
@@ -201,7 +201,7 @@ class GestionBoutique
     public static function modifierCategorie($libelleCateg, $idCateg)
     {
         self::seConnecter();
-        self::$requete = "UPDATE Categorie SET libelle = :libelle WHERE id = :idCateg";
+        self::$requete = "UPDATE categorie SET libelle = :libelle WHERE id = :idCateg";
         self::$pdoStResults = self::$pdoCnxBase->prepare(self::$requete);
         self::$pdoStResults->bindValue('libelle', $libelleCateg);
         self::$pdoStResults->bindValue('idCateg', $idCateg);
@@ -215,7 +215,7 @@ class GestionBoutique
     public static function supprimerCategorie($idCateg)
     {
         self::seConnecter();
-        self::$requete = "DELETE FROM Categorie WHERE id = :idCateg";
+        self::$requete = "DELETE FROM categorie WHERE id = :idCateg";
         self::$pdoStResults = self::$pdoCnxBase->prepare(self::$requete);
         self::$pdoStResults->bindValue('idCateg', $idCateg);
         self::$pdoStResults->execute();
@@ -231,7 +231,7 @@ class GestionBoutique
     public static function ajouterProduit($nomProduit, $descProduit, $prixProduit, $imageProduit, $idCateg)
     {
         self::seConnecter();
-        self::$requete = "INSERT INTO Produit(nom, description, prix, image, idCategorie) VALUES(:nom, :description, :prix, :image, :idCateg)";
+        self::$requete = "INSERT INTO produit(nom, description, prix, image, idCategorie) VALUES(:nom, :description, :prix, :image, :idCateg)";
         self::$pdoStResults = self::$pdoCnxBase->prepare(self::$requete);
         self::$pdoStResults->bindValue('nom', $nomProduit);
         self::$pdoStResults->bindValue('description', $descProduit);
@@ -247,7 +247,7 @@ class GestionBoutique
     public static function modifierProduit($nomProduit, $descProduit, $prixProduit, $imageProduit, $idCateg, $idProduit)
     {
         self::seConnecter();
-        self::$requete = "UPDATE Produit SET nom = :nom, description = :description, prix = :prix, image = :image, idCategorie = :idCateg WHERE id = :idProduit";
+        self::$requete = "UPDATE produit SET nom = :nom, description = :description, prix = :prix, image = :image, idCategorie = :idCateg WHERE id = :idProduit";
         self::$pdoStResults = self::$pdoCnxBase->prepare(self::$requete);
         self::$pdoStResults->bindValue('nom', $nomProduit);
         self::$pdoStResults->bindValue('description', $descProduit);
@@ -264,7 +264,7 @@ class GestionBoutique
     public static function supprimerProduit($idProduit)
     {
         self::seConnecter();
-        self::$requete = "DELETE FROM Produit WHERE id = :idProduit";
+        self::$requete = "DELETE FROM produit WHERE id = :idProduit";
         self::$pdoStResults = self::$pdoCnxBase->prepare(self::$requete);
         self::$pdoStResults->bindValue('idProduit', $idProduit);
         self::$pdoStResults->execute();
@@ -277,7 +277,7 @@ class GestionBoutique
     //  @return type Booléen
     public static function isAdminOK($login,$passe) {
     self::seConnecter();
-    self::$requete = "SELECT * FROM Utilisateur where login=:login and passe=:passe";
+    self::$requete = "SELECT * FROM utilisateur WHERE login=:login and passe=:passe";
     self::$pdoStResults = self::$pdoCnxBase->prepare(self::$requete);
     self::$pdoStResults->bindValue('login', $login);
     self::$pdoStResults->bindValue('passe', sha1($passe));
