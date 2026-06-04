@@ -1,9 +1,9 @@
 {
     auto_https off
+    admin off
 }
 
-:80 {
+http://:80 {
     root * /app
-    trusted_proxies static private_ranges
     php_server
 }
