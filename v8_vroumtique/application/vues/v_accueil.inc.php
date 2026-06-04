@@ -7,7 +7,7 @@
     <div id="grille-produits">
         <?php foreach (VariablesGlobales::$lesProduits as $unProduit) : ?>
             <article class="carte-produit">
-                <img src="<?php echo Chemins::IMAGES_PRODUITS . str_replace(' ', '%20', $unProduit->libelle) . '/' . str_replace(' ', '%20', $unProduit->image); ?>"
+                <img src="<?php echo Chemins::IMAGES_PRODUITS . str_replace(' ', '%20', strtolower($unProduit->libelle)) . '/' . str_replace(' ', '%20', $unProduit->image); ?>"
                      alt="<?php echo htmlspecialchars($unProduit->nom); ?>" />
                 <div class="carte-infos">
                     <h3><?php echo htmlspecialchars($unProduit->nom); ?></h3>
