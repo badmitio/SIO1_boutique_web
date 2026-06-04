@@ -2,6 +2,8 @@ FROM dunglas/frankenphp
 
 RUN install-php-extensions pdo pdo_mysql mbstring
 
-COPY . /app
+COPY . /app/public
 
-EXPOSE 8080
+ENV SERVER_NAME=":80"
+
+EXPOSE 80
