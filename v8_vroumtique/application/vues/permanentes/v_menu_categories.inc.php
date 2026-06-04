@@ -3,7 +3,7 @@
     <ul>
         <?php foreach (VariablesGlobales::$lesCategories as $uneCategorie) : ?>
             <li>
-                <a href="index.php?controleur=Produit&action=afficher&categorie=<?php echo urlencode($uneCategorie->libelle); ?>">
+                <a href="index.php?controleur=produit&action=afficher&categorie=<?php echo urlencode($uneCategorie->libelle); ?>">
                     <?php echo htmlspecialchars($uneCategorie->libelle); ?>
                 </a>
             </li>

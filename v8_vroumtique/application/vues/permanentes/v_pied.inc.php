@@ -7,7 +7,7 @@
                     <li>|</li>
                     <li><a href="#">📡 Nous contacter</a></li>
                     <li>|</li>
-                    <li><a href="index.php?controleur=Admin&action=afficherIndexAdmin">⚙️ Administration</a></li>
+                    <li><a href="index.php?controleur=admin&action=afficherIndexAdmin">⚙️ Administration</a></li>
                 </ul>
             </nav>
             <p>La Vroumtique — Propulsé par la vitesse du web.</p>
