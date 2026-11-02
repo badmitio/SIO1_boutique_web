@@ -1,9 +1,9 @@
 <?php 
 class MysqlConfig {
-    const SERVEUR = "localhost";
-    const BASE = 'badoules_boutique';
+    const SERVEUR = "sio.btssio.net";
+    const BASE = 'badoules1';
     ///const BASE = 'badoules_Zikboutik';
-    const UTILISATEUR = 'root';
-    const MOT_DE_PASSE = '';  
+    const UTILISATEUR = 'badoules';
+    const MOT_DE_PASSE = 'repjc';  
 }
 ?>
