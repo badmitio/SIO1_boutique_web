@@ -4,6 +4,8 @@
         <small style="font-size:16px;">- Connecté : <?php echo $_SESSION['login_admin']; ?> -</small>
     </div>
 
+    <p><a href="index.php?controleur=Admin&action=afficherIndexAdmin">&larr; Retour au menu admin</a></p>
+
     <!-- Formulaire d'ajout -->
     <fieldset>
         <legend>Ajouter un produit</legend>
@@ -36,50 +38,50 @@
     <!-- Liste des produits -->
     <fieldset>
         <legend>Liste des produits (<?php echo count(VariablesGlobales::$lesProduits); ?> produits)</legend>
-        <table border="1" cellpadding="6" cellspacing="0" style="width:100%; border-collapse:collapse; font-size:13px;">
-            <thead style="background-color:#34393E; color:white;">
+        <div class="table-scroll">
+        <table class="table-produits">
+            <thead>
                 <tr>
-                    <th>ID</th>
-                    <th>Nom</th>
-                    <th>Description</th>
-                    <th>Prix</th>
-                    <th>Image</th>
-                    <th>Catégorie</th>
-                    <th>Modifier</th>
-                    <th>Supprimer</th>
+                    <th style="width:5%;">ID</th>
+                    <th style="width:19%;">Nom</th>
+                    <th style="width:22%;">Description</th>
+                    <th style="width:9%;">Prix</th>
+                    <th style="width:16%;">Image</th>
+                    <th style="width:13%;">Catégorie</th>
+                    <th style="width:8%;">Modifier</th>
+                    <th style="width:8%;">Supprimer</th>
                 </tr>
             </thead>
             <tbody>
             <?php foreach (VariablesGlobales::$lesProduits as $unProduit) : ?>
+                <?php $idForm = 'modifProduit' . $unProduit->id; ?>
                 <tr>
                     <td><?php echo $unProduit->id; ?></td>
-
-                    <!-- Formulaire de modification inline par produit -->
-                    <form method="post" action="index.php?controleur=Admin&action=modifierProduit">
-                        <input type="hidden" name="idProduit" value="<?php echo $unProduit->id; ?>" />
-                        <td><input type="text" name="nomProduit" value="<?php echo htmlspecialchars($unProduit->nom); ?>" style="width:130px;" /></td>
-                        <td><input type="text" name="descProduit" value="<?php echo htmlspecialchars($unProduit->description); ?>" style="width:130px;" /></td>
-                        <td><input type="text" name="prixProduit" value="<?php echo $unProduit->prix; ?>" style="width:60px;" /></td>
-                        <td><input type="text" name="imageProduit" value="<?php echo htmlspecialchars($unProduit->image); ?>" style="width:130px;" /></td>
-                        <td>
-                            <select name="idCateg" style="width:80px;">
-                                <?php foreach (VariablesGlobales::$lesCategories as $uneCateg) : ?>
-                                    <option value="<?php echo $uneCateg->id; ?>"
-                                        <?php if ($uneCateg->id == $unProduit->idCategorie) echo 'selected'; ?>>
-                                        <?php echo htmlspecialchars($uneCateg->libelle); ?>
-                                    </option>
-                                <?php endforeach; ?>
-                            </select>
-                        </td>
-                        <td>
-                            <input type="submit" value="OK" style="width:40px; margin-bottom:0;" />
-                        </td>
-                    </form>
-
-                    <!-- Suppression (hors du form de modif) -->
+                    <!-- Les champs sont rattachés au formulaire de la ligne via l'attribut form="..." -->
+                    <td><input type="text" name="nomProduit" form="<?php echo $idForm; ?>" value="<?php echo htmlspecialchars($unProduit->nom); ?>" /></td>
+                    <td><input type="text" name="descProduit" form="<?php echo $idForm; ?>" value="<?php echo htmlspecialchars($unProduit->description); ?>" /></td>
+                    <td><input type="text" name="prixProduit" form="<?php echo $idForm; ?>" value="<?php echo $unProduit->prix; ?>" /></td>
+                    <td><input type="text" name="imageProduit" form="<?php echo $idForm; ?>" value="<?php echo htmlspecialchars($unProduit->image); ?>" /></td>
+                    <td>
+                        <select name="idCateg" form="<?php echo $idForm; ?>">
+                            <?php foreach (VariablesGlobales::$lesCategories as $uneCateg) : ?>
+                                <option value="<?php echo $uneCateg->id; ?>"
+                                    <?php if ($uneCateg->id == $unProduit->idCategorie) echo 'selected'; ?>>
+                                    <?php echo htmlspecialchars($uneCateg->libelle); ?>
+                                </option>
+                            <?php endforeach; ?>
+                        </select>
+                    </td>
+                    <td>
+                        <form id="<?php echo $idForm; ?>" method="post" action="index.php?controleur=Admin&action=modifierProduit" style="display:none;">
+                            <input type="hidden" name="idProduit" value="<?php echo $unProduit->id; ?>" />
+                        </form>
+                        <input type="submit" form="<?php echo $idForm; ?>" value="OK" />
+                    </td>
                     <td>
                         <a href="index.php?controleur=Admin&action=supprimerProduit&idProduit=<?php echo $unProduit->id; ?>"
-                           onclick="return confirm('Supprimer «<?php echo htmlspecialchars($unProduit->nom); ?>» ?');">
+                           data-confirm="<?php echo htmlspecialchars('Supprimer « ' . $unProduit->nom . ' » ?', ENT_QUOTES); ?>"
+                           title="Supprimer">
                             &#10006;
                         </a>
                     </td>
@@ -87,6 +89,7 @@
             <?php endforeach; ?>
             </tbody>
         </table>
+        </div>
     </fieldset>
 
     <p><a href="index.php?controleur=Admin&action=afficherIndexAdmin">&larr; Retour au menu admin</a></p>

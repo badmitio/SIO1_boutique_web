@@ -311,9 +311,12 @@ a:hover { color: var(--f1-accent); }
 img { border: none; }
 
 /* ── Scrollbar ───────────────────────────────────────── */
-::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar { width: 12px; height: 12px; }
 ::-webkit-scrollbar-track { background: var(--f1-dark); }
-::-webkit-scrollbar-thumb { background: var(--f1-red); border-radius: 3px; }
+::-webkit-scrollbar-thumb { background: var(--f1-red); border-radius: 6px; }
+::-webkit-scrollbar-thumb:hover { background: var(--f1-accent); }
+/* Firefox */
+#contenu-principal, .table-scroll { scrollbar-width: auto; scrollbar-color: var(--f1-red) var(--f1-dark); }
 
 /* ── Titre de section ────────────────────────────────── */
 .section-titre {

@@ -1,11 +1,55 @@
 <?php
 class ControleurAdmin
 {
+    #region Cookie de connexion automatique
+    const COOKIE_NOM   = 'login_admin';
+    const COOKIE_DUREE = 604800; // 7 jours
+
     public function __construct()
     {
-        // si on séparait les modèles, le constructeur donnerait son chemin
-        // require_once Chemins::MODELES.'gestion_categories.class.php';
+        // Si l'admin n'a pas de session mais possède un cookie valide, on rouvre sa session
+        $this->restaurerSessionParCookie();
     }
+
+    /**
+     * Signature infalsifiable (HMAC) : sans la clé secrète, impossible de fabriquer un cookie valide
+     */
+    private function signer($login, $expiration)
+    {
+        return hash_hmac('sha256', $login . '|' . $expiration, VariablesGlobales::CLE_SECRETE_COOKIE);
+    }
+
+    private function cheminCookie()
+    {
+        return rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\') . '/';
+    }
+
+    private function poserCookie($login)
+    {
+        $expiration = time() + self::COOKIE_DUREE;
+        $valeur = $login . '|' . $expiration . '|' . $this->signer($login, $expiration);
+        // httponly = true : le cookie n'est pas lisible par du JavaScript
+        setcookie(self::COOKIE_NOM, $valeur, $expiration, $this->cheminCookie(), '', false, true);
+    }
+
+    private function supprimerCookie()
+    {
+        setcookie(self::COOKIE_NOM, '', time() - 3600, $this->cheminCookie());
+        unset($_COOKIE[self::COOKIE_NOM]);
+    }
+
+    private function restaurerSessionParCookie()
+    {
+        if (isset($_SESSION['login_admin']) || !isset($_COOKIE[self::COOKIE_NOM]))
+            return;
+        $parties = explode('|', $_COOKIE[self::COOKIE_NOM]);
+        if (count($parties) !== 3)
+            return;
+        list($login, $expiration, $signature) = $parties;
+        if ($expiration > time() && hash_equals($this->signer($login, $expiration), $signature))
+            $_SESSION['login_admin'] = $login;
+    }
+    #endregion
 
     public function afficherIndexAdmin()
     {
@@ -20,7 +64,7 @@ class ControleurAdmin
         if (GestionBoutique::isAdminOK($_POST['login'], $_POST['passe'])) {
             $_SESSION['login_admin'] = $_POST['login'];
             if (isset($_POST['connexion_auto']))
-                setcookie('login_admin', $_POST['login'], time() + 7*24*3600, '', '', false, true);
+                $this->poserCookie($_POST['login']);
             require Chemins::VUES_ADMIN . 'v_index_admin.inc.php';
         } else {
             require Chemins::VUES_ADMIN . 'v_acess_interdit.inc.php';
@@ -31,7 +75,7 @@ class ControleurAdmin
     {
         $_SESSION = array();
         session_destroy();
-        setcookie('login_admin', '');
+        $this->supprimerCookie();
         header("Location:index.php");
     }
     #region Gestion des catégories

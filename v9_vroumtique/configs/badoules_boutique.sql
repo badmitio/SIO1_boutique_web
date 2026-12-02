@@ -32,7 +32,7 @@ CREATE TABLE IF NOT EXISTS `categorie` (
   `id` int NOT NULL AUTO_INCREMENT,
   `libelle` varchar(20) DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=31 DEFAULT CHARSET=latin1;
+);
 
 --
 -- Déchargement des données de la table `categorie`
@@ -63,7 +63,7 @@ CREATE TABLE IF NOT EXISTS `client` (
   `tel` varchar(10) NOT NULL,
   `email` varchar(30) NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=21 DEFAULT CHARSET=latin1;
+);
 
 --
 -- Déchargement des données de la table `client`
@@ -85,7 +85,7 @@ CREATE TABLE IF NOT EXISTS `commande` (
   `idClient` int DEFAULT NULL,
   PRIMARY KEY (`id`),
   KEY `idClient` (`idClient`)
-) ENGINE=InnoDB AUTO_INCREMENT=18 DEFAULT CHARSET=latin1;
+);
 
 --
 -- Déchargement des données de la table `commande`
@@ -106,7 +106,7 @@ CREATE TABLE IF NOT EXISTS `ecurie` (
   `nom` varchar(100) NOT NULL,
   `logo` varchar(255) DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+);
 
 --
 -- Déchargement des données de la table `ecurie`
@@ -141,7 +141,7 @@ CREATE TABLE IF NOT EXISTS `fournisseur` (
   `tel` varchar(10) NOT NULL,
   `email` varchar(30) NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=20 DEFAULT CHARSET=latin1;
+);
 
 --
 -- Déchargement des données de la table `fournisseur`
@@ -164,7 +164,7 @@ CREATE TABLE IF NOT EXISTS `lignedecommande` (
   PRIMARY KEY (`idCommande`,`idProduit`),
   KEY `idProduit` (`idProduit`),
   KEY `idCommande` (`idCommande`)
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+);
 
 --
 -- Déchargement des données de la table `lignedecommande`
@@ -189,7 +189,7 @@ CREATE TABLE IF NOT EXISTS `pilote` (
   `idEcurie` int NOT NULL,
   PRIMARY KEY (`id`),
   KEY `fk_pilote_ecurie` (`idEcurie`)
-) ENGINE=InnoDB AUTO_INCREMENT=23 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+);
 
 --
 -- Déchargement des données de la table `pilote`
@@ -239,7 +239,7 @@ CREATE TABLE IF NOT EXISTS `produit` (
   KEY `idCategorie` (`idCategorie`),
   KEY `idFournisseur` (`idFournisseur`),
   KEY `fk_produit_ecurie` (`idEcurie`)
-) ENGINE=InnoDB AUTO_INCREMENT=119 DEFAULT CHARSET=latin1;
+);
 
 --
 -- Déchargement des données de la table `produit`
@@ -327,7 +327,7 @@ CREATE TABLE IF NOT EXISTS `utilisateur` (
   `email` varchar(100) NOT NULL,
   `isAdmin` int NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=MyISAM AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+);
 
 --
 -- Déchargement des données de la table `utilisateur`

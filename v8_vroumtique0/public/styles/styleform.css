@@ -287,3 +287,42 @@ section a:hover {
     background-color: rgba(225,6,0,0.22);
     padding-left: 32px;
 }
+
+
+/* ── Tableau de gestion des produits ─────────────────── */
+.table-scroll {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.table-produits {
+    table-layout: fixed;
+    width: 100%;
+    font-size: 0.8rem;
+}
+
+.table-produits th,
+.table-produits td {
+    padding: 4px;
+    text-align: center;
+    overflow: hidden;
+}
+
+.table-produits input[type=text],
+.table-produits select {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    height: 32px;
+    margin-bottom: 0;
+    padding: 4px 6px;
+}
+
+.table-produits input[type=submit] {
+    width: 100%;
+    min-width: 0;
+    height: 32px;
+    margin: 0;
+    padding: 0;
+    letter-spacing: 0;
+}

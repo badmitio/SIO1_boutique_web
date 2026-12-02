@@ -1,0 +1,191 @@
+/* ====================================================================================
+   Styles des composants de l'habillage (menu des écuries, viewers 3D).
+   Ils étaient écrits dans les vues ; ils sont chargés après style.css et styleform.css.
+   ==================================================================================== */
+
+/* ── v_menu_ecuries.inc.php ──────────────────────────────────────── */
+#menu_ecuries {
+    width: 210px;
+    flex-shrink: 0;
+    max-height: 70vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    border: 1px solid rgba(225, 6, 0, 0.3);
+    border-top: 3px solid var(--f1-red);
+    background-color: var(--f1-carbon);
+    border-radius: 0 0 16px 16px;
+    position: sticky;
+    top: 20px;
+    margin-left: 10px;
+}
+
+#menu_ecuries h1 {
+    text-align: center;
+    color: var(--f1-white);
+    background-color: var(--f1-red);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    padding: 10px 0;
+    margin: 0;
+}
+
+#menu_ecuries ul {
+    list-style: none;
+    padding: 10px 8px;
+    margin: 0;
+}
+
+#menu_ecuries ul li a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 10px;
+    color: var(--f1-silver);
+    text-decoration: none;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.88rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-radius: 10px;
+    margin-bottom: 3px;
+    transition: background 0.15s, color 0.15s;
+}
+
+#menu_ecuries ul li a:hover {
+    background: rgba(225, 6, 0, 0.18);
+    color: var(--f1-white);
+}
+
+#menu_ecuries ul li a.active {
+    background: rgba(225, 6, 0, 0.25);
+    color: var(--f1-white);
+}
+
+.ecurie-logo {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    flex-shrink: 0;
+    filter: brightness(0) invert(1);
+    opacity: 0.7;
+    transition: opacity 0.15s;
+}
+
+#menu_ecuries ul li a:hover .ecurie-logo {
+    opacity: 1;
+}
+
+/* ── v_viewer3d.inc.php ──────────────────────────────────────── */
+#viewer3d-container {
+    position: fixed;
+    left: 0;
+    top: 90px;      /* juste sous le header */
+    bottom: 0;
+    width: calc((100vw - 1050px) / 2);  /* largeur de la zone vide à gauche */
+    min-width: 80px;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+#viewer3d {
+    width: 100%;
+    height: 100%;
+    display: block;
+    pointer-events: auto;
+}
+
+#viewer3d-label {
+    position: absolute;
+    bottom: 12px;
+    left: 0;
+    right: 0;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: rgba(225, 6, 0, 0.7);
+    text-align: center;
+    pointer-events: none;
+}
+
+#viewer3d-loading {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem;
+    color: rgba(192,192,192,0.5);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    pointer-events: none;
+    white-space: nowrap;
+}
+
+/* Fenêtre trop étroite : le viewer recouvrirait la page (et sa barre de défilement) */
+@media (max-width: 1209px) {
+    #viewer3d-container { display: none; }
+}
+
+/* ── v_viewed3d_helmet.inc.php ──────────────────────────────────────── */
+#viewer3d-helmet-container {
+    position: fixed;
+    right: 0;
+    top: 90px;
+    bottom: 0;
+    width: calc((100vw - 1050px) / 2);
+    min-width: 80px;
+    z-index: 10;
+
+    display: flex;
+    flex-direction: column;        /* 🔥 important */
+    align-items: center;
+    justify-content: center;       /* 🔥 centre verticalement */
+
+    pointer-events: none;
+}
+
+#viewer3d-helmet {
+    width: 100%;
+    height: 100%;
+    display: block;
+    pointer-events: auto;
+}
+
+#viewer3d-helmet-label {
+    position: absolute;
+    bottom: 12px;
+    left: 0;
+    right: 0;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,0.6);
+    text-align: center;
+}
+
+#viewer3d-helmet-loading {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 0.7rem;
+    color: rgba(200,200,200,0.5);
+    text-transform: uppercase;
+}
+
+/* Fenêtre trop étroite : le viewer recouvrirait la page (et sa barre de défilement) */
+@media (max-width: 1209px) {
+    #viewer3d-helmet-container { display: none; }
+}

@@ -1,0 +1,284 @@
+/* ====================================================================================
+   Vroumtique - mise en page pour tablettes et téléphones.
+   Fichier chargé après style.css et styleform.css. Au-dessus de 1080 px de large,
+   aucune règle ne s'applique : l'affichage sur ordinateur ne change pas.
+
+   Remarque : composants.css cible le menu des écuries avec des sélecteurs précis,
+   d'où des sélecteurs un peu plus précis ici (#sidebar-gauche #menu_ecuries).
+   ==================================================================================== */
+
+/* Texte d'aide de la fiche produit : version "souris" par défaut, version "tactile" sinon */
+.aide-tactile { display: none; }
+
+@media (hover: none), (max-width: 860px) {
+    .aide-souris { display: none; }
+    .aide-tactile { display: inline; }
+}
+
+/* ── Écrans moins larges que le site (1050 px) ───────────────────────────── */
+@media (max-width: 1080px) {
+    body {
+        width: auto;
+        margin: 10px auto;
+        padding: 0 10px;
+    }
+
+    img { max-width: 100%; }
+}
+
+/* ── Tablette (portrait) ─────────────────────────────────────────────────── */
+@media (max-width: 860px) {
+    /* En-tête : logo et titre sur une ligne, menu en dessous */
+    header {
+        height: auto;
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 0 10px 10px;
+    }
+
+    header img {
+        height: 70px;
+        max-width: 140px;
+    }
+
+    nav#menu_haut {
+        flex-basis: 100%;
+        margin: 0;
+        white-space: normal;
+    }
+
+    nav#menu_haut ul {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    /* Les menus passent au-dessus du contenu, au lieu d'être à gauche */
+    #page-wrapper {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        margin: 12px 0;
+    }
+
+    #sidebar-gauche {
+        width: 100%;
+        position: static;
+        max-height: none;
+        overflow: visible;
+        gap: 10px;
+    }
+
+    #sidebar-gauche nav#menu_gauche,
+    #sidebar-gauche #menu_ecuries {
+        width: 100%;
+        max-height: none;
+        margin: 0;
+        position: static;
+        overflow: visible;
+    }
+
+    /* Catégories et écuries en "étiquettes" qui se suivent sur plusieurs lignes */
+    #sidebar-gauche nav#menu_gauche ul,
+    #sidebar-gauche #menu_ecuries ul {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px;
+        padding: 8px;
+    }
+
+    #sidebar-gauche nav#menu_gauche ul li a,
+    #sidebar-gauche #menu_ecuries ul li a {
+        margin: 0;
+        padding: 7px 12px;
+        border: 1px solid rgba(225, 6, 0, 0.3);
+        border-radius: 999px;
+    }
+
+    #sidebar-gauche nav h1 {
+        font-size: 0.85rem;
+        padding: 6px 0;
+    }
+
+    /* La page défile normalement (plus de zone à défilement interne) */
+    #contenu-principal {
+        width: 100%;
+        max-height: none;
+        overflow: visible;
+    }
+
+    /* Fiche produit : image au-dessus des informations */
+    .fiche {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .fiche-infos {
+        width: 100%;
+        text-align: center;
+    }
+
+    .fiche-etiquettes,
+    .fiche-achat { justify-content: center; }
+
+    /* Pas de panneau de zoom à côté : on touche l'image pour l'agrandir */
+    .zoom-resultat,
+    .zoom-loupe { display: none !important; }
+
+    footer nav { white-space: normal; }
+    footer p { text-align: center; }
+}
+
+/* ── Téléphone ───────────────────────────────────────────────────────────── */
+@media (max-width: 560px) {
+    body { padding: 0 6px; }
+
+    header h1 {
+        font-size: 1.4rem;
+        letter-spacing: 1px;
+    }
+
+    header img {
+        height: 56px;
+        max-width: 100px;
+        padding: 8px;
+    }
+
+    nav#menu_haut ul li a {
+        font-size: 0.8rem;
+        padding: 7px 8px;
+    }
+
+    section { padding: 14px 10px; }
+
+    .titre {
+        font-size: 1.4rem;
+        letter-spacing: 1px;
+    }
+
+    .section-titre {
+        font-size: 1.2rem;
+        letter-spacing: 1px;
+    }
+
+    /* Accueil : deux produits par ligne */
+    #grille-produits {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .carte-infos { padding: 10px; }
+
+    /* Listes par catégorie / écurie : infos à gauche, image plus étroite */
+    .card-h-infos {
+        padding: 12px 10px;
+        min-width: 0;
+    }
+
+    .card-produit-h { padding: 0 6px 0 0; }
+
+    .card-h-img {
+        width: 108px;
+        background: transparent;
+    }
+
+    /* L'image est montrée en entier (la règle "article img" ajoutait 30 px de marge à droite) */
+    .card-h-img img {
+        padding: 0;
+        object-fit: contain;
+    }
+
+    .fiche-visuel,
+    .zoom-zone { width: 100%; }
+
+    .zoom-zone {
+        height: auto;
+        aspect-ratio: 1 / 1;
+    }
+
+    /* Formulaires : le libellé au-dessus du champ, sur toute la largeur */
+    fieldset {
+        padding: 14px 10px;
+        min-width: 0;
+    }
+
+    label,
+    .champ label {
+        float: none;
+        width: 100%;
+    }
+
+    label.enligne,
+    .champ label.enligne,
+    .fiche-achat label { width: auto; }
+
+    form input[type=text],
+    form input[type=email],
+    form input[type=tel],
+    form input[type=password],
+    form select {
+        width: 100% !important; /* remplace les largeurs fixées par les classes de styleform.css */
+        max-width: 100%;
+    }
+
+    .champ .message { margin-left: 0; }
+
+    .contact textarea {
+        flex-basis: 100%;
+        width: 100%;
+        max-width: 100%;
+    }
+
+    input[type=submit] { max-width: 100%; }
+
+    .panier-actions {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+    }
+
+    .panier-actions .form-commande { margin: 0; }
+
+    .panier-btn { width: 100%; }
+
+    section a { padding: 8px 14px; }
+    section a:hover { padding-left: 14px; }
+    section a.lien-fiche,
+    section a.lien-fiche:hover { padding: 0; }
+
+    /* Tableaux : on les fait glisser horizontalement plutôt que de les écraser */
+    .table-scroll { -webkit-overflow-scrolling: touch; }
+
+    .table-panier th,
+    .table-panier td {
+        padding: 6px 4px;
+        font-size: 0.8rem;
+    }
+
+    .form-qte { gap: 3px; }
+    .form-qte input[type=number] { width: 46px; }
+    .form-qte input[type=submit] { width: 34px; }
+
+    .table-panier td.panier-produit img { display: block; margin: 0 0 4px; }
+
+    /* Les montants restent sur une seule ligne ; les titres de colonnes sont plus serrés */
+    .table-panier td:nth-child(2),
+    .table-panier td.panier-sous-total {
+        white-space: nowrap;
+        font-size: 0.72rem;
+        letter-spacing: 0;
+    }
+
+    .table-panier thead th {
+        font-size: 0.68rem;
+        letter-spacing: 0;
+    }
+
+    .table-panier tbody td { padding: 6px 2px; }
+
+    .table-panier tbody a {
+        padding: 4px 8px;
+    }
+
+    .table-produits { min-width: 720px; }
+}

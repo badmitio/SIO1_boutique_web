@@ -1,0 +1,567 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@400;500;600&display=swap');
+
+:root {
+    --f1-red:     #E10600;
+    --f1-dark:    #15151E;
+    --f1-carbon:  #1E1E2A;
+    --f1-silver:  #C0C0C0;
+    --f1-white:   #F5F5F5;
+    --f1-accent:  #FF8000;
+    --f1-surface: #252535;
+    --f1-input:   #2A2A3D;
+}
+
+form {
+    margin: auto;
+    background-color: var(--f1-surface);
+    border-radius: 4px;
+}
+
+.titre {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 2rem;
+    text-align: center;
+    margin-bottom: 24px;
+    color: var(--f1-silver);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    padding-top: 10px;
+    border-bottom: 3px solid var(--f1-red);
+    padding-bottom: 12px;
+}
+
+.titre small {
+    display: block;
+    font-size: 16px;
+    color: var(--f1-silver);
+    letter-spacing: 1px;
+    font-weight: 400;
+    font-family: 'Barlow', sans-serif;
+    margin-top: 4px;
+}
+
+fieldset {
+    padding: 20px 24px;
+    margin-bottom: 16px;
+    border: 1px solid rgba(225, 6, 0, 0.3);
+    border-top: 3px solid var(--f1-red);
+    background-color: var(--f1-carbon);
+    border-radius: 0 0 18px 18px;
+}
+
+fieldset.sansBordure {
+    padding: 5px;
+    border-style: none;
+    background: transparent;
+}
+
+legend {
+    color: var(--f1-red);
+    font-weight: 700;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    padding: 0 8px;
+}
+
+label {
+    width: 170px;
+    display: block;
+    float: left;
+    color: var(--f1-silver);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding-top: 6px;
+}
+
+label.enligne {
+    display: inline;
+    float: none;
+    color: var(--f1-silver);
+    text-transform: uppercase;
+    font-size: 0.85rem;
+}
+
+/* ── Inputs ──────────────────────────────────────────── */
+input {
+    border: 1px solid rgba(225, 6, 0, 0.4);
+    background-color: var(--f1-input);
+    color: var(--f1-white);
+    margin-bottom: 15px;
+    border-radius: 10px;
+    font-family: 'Barlow', sans-serif;
+    font-size: 0.9rem;
+    transition: border-color 0.2s, background-color 0.2s;
+    outline: none;
+}
+
+input:focus {
+    border-color: var(--f1-red);
+    background-color: #30304A;
+    box-shadow: 0 0 0 2px rgba(225, 6, 0, 0.15);
+}
+
+input[type=text],
+input[type=email],
+input[type=tel],
+input[type=password] {
+    width: 220px;
+    padding: 6px 10px;
+    height: 36px;
+}
+
+input[type=checkbox] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--f1-red);
+    margin-bottom: 10px;
+    vertical-align: middle;
+    cursor: pointer;
+}
+
+input[type=submit] {
+    width: 220px;
+    height: 38px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-top: 20px;
+    background-color: var(--f1-red);
+    color: var(--f1-white);
+    border: none;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-family: 'Barlow Condensed', sans-serif;
+    cursor: pointer;
+    border-radius: 999px;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+input[type=submit]:hover {
+    background-color: #C00500;
+}
+
+input[type=submit]:active {
+    transform: scale(0.98);
+}
+
+/* ── Select ──────────────────────────────────────────── */
+select {
+    background-color: var(--f1-input);
+    color: var(--f1-white);
+    border: 1px solid rgba(225, 6, 0, 0.4);
+    border-radius: 10px;
+    padding: 6px 10px;
+    font-family: 'Barlow', sans-serif;
+    font-size: 0.9rem;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+select:focus {
+    border-color: var(--f1-red);
+}
+
+/* ── Tables admin ────────────────────────────────────── */
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 4px;
+    font-size: 0.88rem;
+    color: var(--f1-white);
+}
+
+table thead {
+    background-color: var(--f1-red) !important;
+    color: var(--f1-white) !important;
+}
+
+table thead th {
+    padding: 12px 10px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.85rem;
+    border: none;
+}
+table thead th:first-child { border-radius: 12px 0 0 12px; }
+table thead th:last-child  { border-radius: 0 12px 12px 0; }
+
+table tbody tr {
+    background: rgba(255,255,255,0.03);
+    border-radius: 10px;
+    transition: background-color 0.15s;
+}
+
+table tbody tr:hover {
+    background-color: rgba(225, 6, 0, 0.1);
+}
+
+table tbody td {
+    padding: 10px 10px;
+    border: none;
+    vertical-align: middle;
+}
+table tbody td:first-child { border-radius: 10px 0 0 10px; }
+table tbody td:last-child  { border-radius: 0 10px 10px 0; }
+
+/* Petits inputs dans les tables */
+table input[type=text] {
+    width: 100%;
+    height: 30px;
+    padding: 4px 8px;
+    margin-bottom: 0;
+    font-size: 0.82rem;
+}
+
+table input[type=submit] {
+    width: 48px;
+    height: 28px;
+    margin-top: 0;
+    font-size: 0.75rem;
+    letter-spacing: 0;
+    padding: 0;
+}
+
+table select {
+    padding: 4px 6px;
+    font-size: 0.82rem;
+}
+
+/* Lien supprimer ──────────────────────────────────────── */
+table a {
+    color: #FF4444;
+    text-decoration: none;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: color 0.2s;
+}
+
+table a:hover {
+    color: var(--f1-red);
+    text-decoration: underline;
+}
+
+/* Lien retour ─────────────────────────────────────────── */
+p > a {
+    color: var(--f1-silver);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.85rem;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+p > a:hover {
+    color: var(--f1-red);
+}
+
+/* Liens menu admin ─────────────────────────────────────── */
+section a {
+    display: inline-block;
+    color: var(--f1-white);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 1rem;
+    text-decoration: none;
+    padding: 10px 24px;
+    margin: 6px 0;
+    border: 1px solid rgba(225,6,0,0.35);
+    border-radius: 999px;
+    background-color: rgba(225,6,0,0.08);
+    transition: background-color 0.2s, padding-left 0.2s;
+}
+
+section a:hover {
+    background-color: rgba(225,6,0,0.22);
+    padding-left: 32px;
+}
+
+
+/* ── Tableau de gestion des produits ─────────────────── */
+.table-scroll {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.table-produits {
+    table-layout: fixed;
+    width: 100%;
+    font-size: 0.8rem;
+}
+
+.table-produits th,
+.table-produits td {
+    padding: 4px;
+    text-align: center;
+    overflow: hidden;
+}
+
+.table-produits input[type=text],
+.table-produits select {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    height: 32px;
+    margin-bottom: 0;
+    padding: 4px 6px;
+}
+
+.table-produits input[type=submit] {
+    width: 100%;
+    min-width: 0;
+    height: 32px;
+    margin: 0;
+    padding: 0;
+    letter-spacing: 0;
+}
+
+
+/* ── Panier et commande ──────────────────────────────── */
+.message-panier {
+    margin: 0 0 14px;
+    padding: 10px 16px;
+    background: var(--f1-surface);
+    border-left: 4px solid #4CAF50;
+    border-radius: 6px;
+}
+
+.message-panier a { margin-left: 10px; }
+
+.message-panier-erreur { border-left-color: #FF6B6B; }
+
+.table-panier th,
+.table-panier td {
+    padding: 8px 10px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.table-panier tbody td {
+    background: var(--f1-surface);
+}
+
+.table-panier td.panier-produit {
+    text-align: left;
+}
+
+.table-panier td.panier-produit img {
+    width: 54px;
+    height: 40px;
+    object-fit: contain;
+    vertical-align: middle;
+    margin-right: 10px;
+}
+
+.panier-sous-total,
+.panier-total {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    color: var(--f1-accent);
+    letter-spacing: 1px;
+}
+
+.table-panier tfoot td {
+    padding-top: 12px;
+    font-size: 1.1rem;
+}
+
+.panier-total-label {
+    text-align: right !important;
+    font-family: 'Barlow Condensed', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.form-qte {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    background: transparent;
+}
+
+.form-qte input[type=number] {
+    width: 64px;
+    height: 32px;
+    margin: 0;
+    padding: 2px 6px;
+    text-align: center;
+}
+
+.form-qte input[type=submit] {
+    width: 44px;
+    height: 32px;
+    margin: 0;
+    padding: 0;
+    letter-spacing: 0;
+}
+
+.panier-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 24px;
+    margin-top: 18px;
+}
+
+.panier-actions .form-commande {
+    margin: 0 0 0 auto;
+    background: transparent;
+}
+
+.panier-btn {
+    display: inline-block;
+    border: 0;
+    cursor: pointer;
+    padding: 10px 24px;
+    font-size: 0.95rem;
+}
+
+.panier-info {
+    margin-top: 16px;
+    color: var(--f1-silver);
+    font-size: 0.9rem;
+}
+
+/* ── Formulaires de gestion (administration) ─────────── */
+table input[type=text].saisie-libelle { width: 120px; }
+table input[type=text].saisie-nom     { width: 130px; }
+table input[type=text].saisie-logo    { width: 200px; }
+
+table input[type=submit].bouton-ok {
+    width: 40px;
+    margin-bottom: 0;
+}
+
+.logo-admin {
+    height: 30px;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+    opacity: 0.8;
+}
+
+select.liste-categories {
+    width: 200px;
+    margin-bottom: 15px;
+    padding: 4px;
+}
+
+.table-produits th.col-id          { width: 5%; }
+.table-produits th.col-nom         { width: 19%; }
+.table-produits th.col-description { width: 22%; }
+.table-produits th.col-prix        { width: 9%; }
+.table-produits th.col-image       { width: 16%; }
+.table-produits th.col-categorie   { width: 13%; }
+.table-produits th.col-action      { width: 8%; }
+
+/* ── Page "Nous contacter" ───────────────────────────── */
+section a.lien-texte,
+section a.lien-texte:hover {
+    display: inline;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--f1-accent);
+    font: inherit;
+    letter-spacing: normal;
+    text-transform: none;
+    text-decoration: underline;
+    overflow-wrap: anywhere;
+}
+
+.contact-intro,
+.contact-aide {
+    color: var(--f1-silver);
+    line-height: 1.6;
+}
+
+.contact-aide { font-size: 0.85rem; }
+
+.contact textarea {
+    flex: 1 1 260px;
+    max-width: 440px;
+    min-width: 0;
+    padding: 8px 10px;
+    background: var(--f1-input);
+    color: var(--f1-white);
+    border: 1px solid rgba(225, 6, 0, 0.4);
+    border-radius: 10px;
+    font-family: 'Barlow', sans-serif;
+    font-size: 0.9rem;
+    resize: vertical;
+}
+
+.contact textarea:focus {
+    outline: none;
+    border-color: var(--f1-red);
+}
+
+/* Boutons sous le formulaire "Mon compte" : espacés, et à la ligne si l'écran est étroit */
+.compte-liens {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* ── Formulaires de l'espace client (inscription, connexion, mon compte) ── */
+.champ {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px 10px;
+    margin-bottom: 12px;
+}
+
+.champ label {
+    float: none;
+    width: 170px;
+}
+
+.champ label.enligne {
+    width: auto;
+}
+
+.champ input[type=text],
+.champ input[type=email],
+.champ input[type=tel],
+.champ input[type=password] {
+    margin-bottom: 0;
+}
+
+/* Le message passe sous le champ, aligné avec lui */
+.champ .message {
+    flex-basis: 100%;
+    margin-left: 180px;
+    min-height: 0;
+    font-size: 0.85rem;
+}
+
+.message-erreur { color: #FF6B6B; }
+.message-erreur::before { content: "\2716  "; }
+.message-ok { color: #4CAF50; font-weight: 700; }
+.message-ok::before { content: "\2714  "; }
+
+.message-erreur,
+.message-ok {
+    animation: apparition 0.3s ease;
+}
+
+@keyframes apparition {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}

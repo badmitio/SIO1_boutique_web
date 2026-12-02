@@ -54,9 +54,12 @@
     color: rgba(200,200,200,0.5);
     text-transform: uppercase;
 }
-</style>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+/* Fenêtre trop étroite : le viewer recouvrirait la page (et sa barre de défilement) */
+@media (max-width: 1209px) {
+    #viewer3d-helmet-container { display: none; }
+}
+</style>
 
 <script>
 (function() {

@@ -9,7 +9,7 @@
             <label for="passe">Votre mot de passe :</label><input type="password" name="passe" id="passe" />
             <br/>
             <input type="checkbox" name="connexion_auto" id="connexion_auto" />
-            <label for="connexion_auto" class="enligne"> Connexion automatique </label>
+            <label for="connexion_auto" class="enligne"> Connexion automatique (7 jours) </label>
             <br/>
             <input type="submit" value="Connexion" />
         </fieldset>

@@ -4,6 +4,8 @@
         <small style="font-size:16px;">- Connecté : <?php echo $_SESSION['login_admin']; ?> -</small>
     </div>
 
+    <p><a href="index.php?controleur=Admin&action=afficherIndexAdmin">&larr; Retour au menu admin</a></p>
+
     <!-- Formulaire d'ajout -->
     <fieldset>
         <legend>Ajouter une écurie</legend>
@@ -66,7 +68,7 @@
                     <!-- Suppression -->
                     <td>
                         <a href="index.php?controleur=Admin&action=supprimerEcurie&idEcurie=<?php echo $uneEcurie->id; ?>"
-                           onclick="return confirm('Supprimer l\'écurie «<?php echo htmlspecialchars($uneEcurie->nom); ?>» ?');">
+                           data-confirm="<?php echo htmlspecialchars('Supprimer l\'écurie « ' . $uneEcurie->nom . ' » ?', ENT_QUOTES); ?>">
                             &#10006; Supprimer
                         </a>
                     </td>

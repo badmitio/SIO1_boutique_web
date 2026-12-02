@@ -113,9 +113,9 @@
     scene.add(dirLight);
 
     // Lumière rouge F1 sur le côté
-    const redLight = new THREE.PointLight(0xE10600, 1.5, 15);
+    /*const redLight = new THREE.PointLight(0xE10600, 1.5, 15);
     redLight.position.set(-3, 2, 0);
-    scene.add(redLight);
+    scene.add(redLight);*/
 
     // ── Chargement GLB ────────────────────────────────────
     // Charge le GLTFLoader depuis un module ES via import dynamique

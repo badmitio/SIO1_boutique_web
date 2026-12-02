@@ -7,9 +7,7 @@
         <link href="<?php echo Chemins::STYLES . 'style.css'; ?>" rel="stylesheet" type="text/css">
         <link href="<?php echo Chemins::STYLES . 'styleform.css'; ?>" rel="stylesheet" type="text/css">
         <link rel="shortcut icon" type="image/jpeg" href="<?php echo Chemins::IMAGES . 'ziknco_titre.jpg'; ?>" />
-        <!--[if lt IE 9]>
-        <script src="http://html5shiv.googlecode.com/svn/trunk/html5.js"></script>
-        <![endif]-->
+        <script src="<?php echo Chemins::JS . 'admin.js'; ?>" defer></script>
     </head>
     <body>
         <header>

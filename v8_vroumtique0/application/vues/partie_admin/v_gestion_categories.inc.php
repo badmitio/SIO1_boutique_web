@@ -4,6 +4,8 @@
         <small style="font-size:16px;">- Connecté : <?php echo $_SESSION['login_admin']; ?> -</small>
     </div>
 
+    <p><a href="index.php?controleur=Admin&action=afficherIndexAdmin">&larr; Retour au menu admin</a></p>
+
     <!-- Formulaire d'ajout -->
     <fieldset>
         <legend>Ajouter une catégorie</legend>
@@ -45,7 +47,7 @@
                     <!-- Lien de suppression avec confirmation JS -->
                     <td>
                         <a href="index.php?controleur=Admin&action=supprimerCategorie&idCateg=<?php echo $uneCateg->id; ?>"
-                           onclick="return confirm('Supprimer la catégorie «<?php echo htmlspecialchars($uneCateg->libelle); ?>» ?');">
+                           data-confirm="<?php echo htmlspecialchars('Supprimer la catégorie « ' . $uneCateg->libelle . ' » ?', ENT_QUOTES); ?>">
                             &#10006; Supprimer
                         </a>
                     </td>

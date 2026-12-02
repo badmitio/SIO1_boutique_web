@@ -12,7 +12,7 @@ require_once Chemins::CONFIGS . 'variables_globales.class.php';
 require Chemins::VUES_PERMANENTES . 'v_entete.inc.php';
 
 // ── Viewers 3D fixes gauche/droite ──────────────
-require_once Chemins::VUES_PERMANENTES . 'V_viewer3d.inc.php';
+require_once Chemins::VUES_PERMANENTES . 'v_viewer3d.inc.php';
 require_once Chemins::VUES_PERMANENTES . 'v_viewed3d_helmet.inc.php';
 
 // ── Menu catégories dans #sidebar-gauche ────────

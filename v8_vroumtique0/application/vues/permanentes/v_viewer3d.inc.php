@@ -58,10 +58,12 @@
     pointer-events: none;
     white-space: nowrap;
 }
-</style>
 
-<!-- Three.js r128 depuis CDN -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+/* Fenêtre trop étroite : le viewer recouvrirait la page (et sa barre de défilement) */
+@media (max-width: 1209px) {
+    #viewer3d-container { display: none; }
+}
+</style>
 
 <script>
 (function() {
