@@ -35,9 +35,7 @@ abstract class ModelePDO
                 // Le détail (serveur, utilisateur...) va dans le journal du serveur, jamais à l'écran
                 error_log('Connexion à la base impossible : ' . $e->getMessage());
                 http_response_code(503);
-                // TEMPORAIRE (dépannage de la mise en ligne) : code d'erreur et adresse essayée, à retirer ensuite
-                exit('La boutique est momentanément indisponible. Merci de réessayer plus tard.'
-                    . ' [code ' . (int) $e->getCode() . ' - serveur ' . htmlspecialchars(MysqlConfig::SERVEUR) . ']');
+                exit('La boutique est momentanément indisponible. Merci de réessayer plus tard.');
             }
         }
     }
